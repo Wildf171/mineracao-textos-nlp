@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Análise de Notícias · K-Means</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+  <style>
+    /* === RESET === */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { font-size: 16px; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #0F172A;
+      color: #F1F5F9;
+      display: flex;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* === SCROLLBAR === */
+    ::-webkit-scrollbar { width: 5px; height: 5px; }
+    ::-webkit-scrollbar-track { background: #0F172A; }
+    ::-webkit-scrollbar-thumb { background: #334155; border-radius: 99px; }
+    ::-webkit-scrollbar-thumb:hover { background: #475569; }
+
+    /* === SIDEBAR === */
+    .sidebar {
+      width: 240px;
+      min-width: 240px;
+      background: #1E293B;
+      border-right: 1px solid #334155;
+      display: flex;
+      flex-direction: column;
+      position: fixed;
+      top: 0; left: 0;
+      height: 100vh;
+      z-index: 100;
+      transition: transform 0.25s ease;
+    }
+    .sidebar-logo {
+      padding: 28px 20px 20px;
+      border-bottom: 1px solid #334155;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .sidebar-logo-icon {
+      width: 34px; height: 34px;
+      background: #6366F1;
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 15px;
+      color: #fff;
+      flex-shrink: 0;
+    }
+    .sidebar-logo-text {
+      font-size: 14px;
+      font-weight: 600;
+      color: #F1F5F9;
+      line-height: 1.3;
+    }
+    .sidebar-logo-sub {
+      font-size: 11px;
+      color: #64748B;
+      font-weight: 400;
+    }
+    .sidebar-nav {
+      flex: 1;
+      padding: 16px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .nav-label {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      color: #475569;
+      text-transform: uppercase;
+      padding: 12px 8px 6px;
+    }
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: #94A3B8;
+      cursor: pointer;
+      border: none;
+      background: none;
+      width: 100%;
+      text-align: left;
+      transition: background 0.15s, color 0.15s;
+      border-left: 2px solid transparent;
+      text-decoration: none;
+    }
+    .nav-item i { width: 16px; text-align: center; font-size: 14px; }
+    .nav-item:hover { background: #0F172A; color: #F1F5F9; }
+    .nav-item.active {
+      background: #6366F120;
+      color: #818CF8;
+      border-left-color: #6366F1;
+    }
+    .sidebar-footer {
+      padding: 16px 20px;
+      border-top: 1px solid #334155;
+      font-size: 11px;
+      color: #475569;
+      line-height: 1.6;
+    }
+    .sidebar-footer strong { color: #64748B; display: block; margin-bottom: 2px; }
+
+    /* === HAMBURGUER (mobile) === */
+    .hamburger {
+      display: none;
+      position: fixed;
+      top: 14px; left: 14px;
+      z-index: 200;
+      background: #1E293B;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      width: 38px; height: 38px;
+      align-items: center; justify-content: center;
+      cursor: pointer;
+      color: #F1F5F9;
+      font-size: 16px;
+    }
+    .sidebar-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.6);
+      z-index: 90;
+    }
+
+    /* === MAIN === */
+    .main {
+      margin-left: 240px;
+      flex: 1;
+      padding: 32px;
+      min-height: 100vh;
+    }
+
+    /* === PAGE HEADER === */
+    .page-header {
+      margin-bottom: 28px;
+    }
+    .breadcrumb {
+      font-size: 12px;
+      color: #475569;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .breadcrumb i { font-size: 10px; }
+    .breadcrumb a { color: #64748B; text-decoration: none; }
+    .breadcrumb a:hover { color: #94A3B8; }
+    .page-header h1 {
+      font-size: 22px;
+      font-weight: 600;
+      color: #F1F5F9;
+      line-height: 1.2;
+    }
+    .page-header p {
+      font-size: 13px;
+      color: #64748B;
+      margin-top: 4px;
+    }
+
+    /* === SECTION LABEL === */
+    .section-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: #475569;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    /* === KPI CARDS === */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 32px;
+    }
+    .kpi-card {
+      background: #1E293B;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: transform 0.2s, border-color 0.2s;
+      opacity: 0;
+      transform: translateY(12px);
+    }
+    .kpi-card.visible { opacity: 1; transform: translateY(0); transition: opacity 0.4s ease, transform 0.4s ease, border-color 0.2s; }
+    .kpi-card:hover { transform: translateY(-2px); border-color: #475569; }
+    .kpi-icon {
+      width: 36px; height: 36px;
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 15px;
+    }
+    .kpi-icon.purple { background: #6366F120; color: #818CF8; }
+    .kpi-icon.green  { background: #10B98120; color: #34D399; }
+    .kpi-icon.amber  { background: #F59E0B20; color: #FBBF24; }
+    .kpi-icon.red    { background: #EF444420; color: #F87171; }
+    .kpi-value {
+      font-size: 32px;
+      font-weight: 600;
+      color: #F1F5F9;
+      line-height: 1;
+    }
+    .kpi-label {
+      font-size: 12px;
+      color: #64748B;
+      font-weight: 400;
+    }
+
+    /* === CLUSTER CARDS GRID === */
+    .clusters-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-bottom: 32px;
+    }
+    .cluster-card {
+      background: #1E293B;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 20px;
+      transition: transform 0.2s, border-color 0.2s;
+      opacity: 0;
+      transform: translateY(12px);
+    }
+    .cluster-card.visible { opacity: 1; transform: translateY(0); transition: opacity 0.4s ease, transform 0.4s ease, border-color 0.2s; }
+    .cluster-card:hover { transform: translateY(-2px); border-color: #475569; }
+    .cluster-card-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .cluster-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 10px;
+      border-radius: 99px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+    }
+    .cb-0 { background: #6366F122; color: #818CF8; }
+    .cb-1 { background: #10B98122; color: #34D399; }
+    .cb-2 { background: #F59E0B22; color: #FBBF24; }
+    .cb-3 { background: #EF444422; color: #F87171; }
+    .cluster-name {
+      font-size: 13.5px;
+      font-weight: 500;
+      color: #CBD5E1;
+      flex: 1;
+    }
+    .cluster-count {
+      font-size: 22px;
+      font-weight: 600;
+      color: #F1F5F9;
+      margin-bottom: 4px;
+    }
+    .cluster-count-label {
+      font-size: 12px;
+      color: #64748B;
+      margin-bottom: 12px;
+    }
+    .progress-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .progress-bar-bg {
+      flex: 1;
+      height: 6px;
+      background: #334155;
+      border-radius: 99px;
+      overflow: hidden;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      border-radius: 99px;
+      width: 0%;
+      transition: width 0.8s cubic-bezier(0.4,0,0.2,1);
+    }
+    .pb-0 { background: #6366F1; }
+    .pb-1 { background: #10B981; }
+    .pb-2 { background: #F59E0B; }
+    .pb-3 { background: #EF4444; }
+    .progress-pct {
+      font-size: 12px;
+      font-weight: 500;
+      color: #64748B;
+      min-width: 36px;
+      text-align: right;
+    }
+
+    /* === GRAFICO === */
+    .chart-section { margin-bottom: 32px; }
+    .chart-box {
+      background: #1E293B;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 24px;
+    }
+    .chart-box h2 {
+      font-size: 15px;
+      font-weight: 600;
+      color: #E2E8F0;
+      margin-bottom: 20px;
+    }
+    .canvas-wrap { position: relative; height: 240px; }
+
+    /* === FILTROS === */
+    .filtros-section { margin-bottom: 24px; }
+    .filtros-box {
+      background: #1E293B;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 20px;
+    }
+    .filtros-box h2 {
+      font-size: 15px;
+      font-weight: 600;
+      color: #E2E8F0;
+      margin-bottom: 4px;
+    }
+    .filtros-box > p {
+      font-size: 12px;
+      color: #64748B;
+      margin-bottom: 16px;
+    }
+    .filtros-linha {
+      display: flex;
+      gap: 12px;
+    }
+    .input-wrap {
+      flex: 1;
+      position: relative;
+    }
+    .input-wrap i {
+      position: absolute;
+      left: 12px; top: 50%;
+      transform: translateY(-50%);
+      color: #475569;
+      font-size: 13px;
+      pointer-events: none;
+    }
+    .input-wrap input {
+      width: 100%;
+      background: #0F172A;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      padding: 9px 12px 9px 34px;
+      font-size: 13px;
+      color: #F1F5F9;
+      font-family: 'Inter', sans-serif;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+    .input-wrap input::placeholder { color: #475569; }
+    .input-wrap input:focus { border-color: #6366F1; }
+    .filtros-linha select {
+      background: #0F172A;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      padding: 9px 14px;
+      font-size: 13px;
+      color: #94A3B8;
+      font-family: 'Inter', sans-serif;
+      outline: none;
+      cursor: pointer;
+      transition: border-color 0.15s;
+      min-width: 200px;
+    }
+    .filtros-linha select:focus { border-color: #6366F1; }
+
+    /* === TABELA === */
+    .tabela-section { margin-bottom: 32px; }
+    .tabela-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .tabela-header h2 {
+      font-size: 15px;
+      font-weight: 600;
+      color: #E2E8F0;
+    }
+    #contadorNoticias {
+      font-size: 12px;
+      color: #64748B;
+      margin-top: 2px;
+    }
+    .tabela-box {
+      background: #1E293B;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .tabela-wrapper { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    thead tr {
+      background: #0F172A;
+      border-bottom: 1px solid #334155;
+    }
+    thead th {
+      padding: 12px 16px;
+      text-align: left;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: #475569;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    tbody tr {
+      border-bottom: 1px solid #1E293B80;
+      transition: background 0.12s;
+    }
+    tbody tr:nth-child(even) { background: #0F172A30; }
+    tbody tr:hover { background: #334155; }
+    tbody td {
+      padding: 12px 16px;
+      vertical-align: top;
+      color: #94A3B8;
+      line-height: 1.6;
+    }
+    td:first-child { white-space: nowrap; }
+    .texto-cell { max-width: 520px; }
+    .texto-truncado {
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+      overflow: hidden;
+      transition: max-height 0.3s ease;
+    }
+    .texto-truncado.expanded {
+      display: block;
+      -webkit-line-clamp: unset;
+      overflow: visible;
+    }
+    .btn-expand {
+      background: none;
+      border: none;
+      color: #6366F1;
+      font-size: 12px;
+      font-family: 'Inter', sans-serif;
+      cursor: pointer;
+      padding: 4px 0 0;
+      display: block;
+    }
+    .btn-expand:hover { color: #818CF8; }
+
+    /* === PAGINAÇÃO === */
+    .paginacao {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 10px;
+      padding: 14px 16px;
+      border-top: 1px solid #334155;
+    }
+    #infoPagina {
+      font-size: 12px;
+      color: #64748B;
+    }
+    .paginacao button {
+      background: #0F172A;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      color: #94A3B8;
+      font-family: 'Inter', sans-serif;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 7px 14px;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s, border-color 0.15s;
+    }
+    .paginacao button:hover:not(:disabled) {
+      background: #1E293B;
+      border-color: #6366F1;
+      color: #818CF8;
+    }
+    .paginacao button:disabled { opacity: 0.35; cursor: default; }
+
+    /* === RESPONSIVO === */
+    @media (max-width: 1100px) {
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 768px) {
+      .hamburger { display: flex; }
+      .sidebar { transform: translateX(-100%); }
+      .sidebar.open { transform: translateX(0); }
+      .sidebar-overlay.open { display: block; }
+      .main { margin-left: 0; padding: 20px 16px 20px; padding-top: 60px; }
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+      .clusters-grid { grid-template-columns: 1fr; }
+      .filtros-linha { flex-direction: column; }
+      .filtros-linha select { min-width: 100%; }
+    }
+    @media (max-width: 480px) {
+      .kpi-grid { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Hamburguer mobile -->
+<button class="hamburger" id="hamburger" aria-label="Abrir menu">
+  <i class="fa-solid fa-bars"></i>
+</button>
+<div class="sidebar-overlay" id="overlay"></div>
+
+<!-- ===================== SIDEBAR ===================== -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-logo">
+    <div class="sidebar-logo-icon"><i class="fa-solid fa-chart-column"></i></div>
+    <div>
+      <div class="sidebar-logo-text">Análise de Notícias</div>
+      <div class="sidebar-logo-sub">K-Means · NLP</div>
+    </div>
+  </div>
+
+  <nav class="sidebar-nav">
+    <div class="nav-label">Navegação</div>
+    <a href="#kpi" class="nav-item active" data-section="kpi">
+      <i class="fa-solid fa-house"></i> Dashboard
+    </a>
+    <a href="#clusters" class="nav-item" data-section="clusters">
+      <i class="fa-solid fa-layer-group"></i> Clusters
+    </a>
+    <a href="#grafico" class="nav-item" data-section="grafico">
+      <i class="fa-solid fa-chart-bar"></i> Gráfico
+    </a>
+    <a href="#noticias" class="nav-item" data-section="noticias">
+      <i class="fa-solid fa-newspaper"></i> Notícias
+    </a>
+  </nav>
+
+  <div class="sidebar-footer">
+    <strong>Mineração de Textos · 2025</strong>
+    Ciência de Dados<br>
+    Python · Flask · sklearn
+  </div>
+</aside>
+
+<!-- ===================== MAIN ===================== -->
+<main class="main">
+
+  <!-- HEADER -->
+  <div class="page-header" id="kpi">
+    <div class="breadcrumb">
+      <a href="#">Início</a>
+      <i class="fa-solid fa-chevron-right"></i>
+      <span>Clusters</span>
+    </div>
+    <h1>Painel de Clusters</h1>
+    <p>Notícias coletadas do AP News · clusterizadas com K-Means + TF-IDF</p>
+  </div>
+
+  <!-- KPI CARDS -->
+  <div class="section-label">Visão geral</div>
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <div class="kpi-icon purple"><i class="fa-solid fa-newspaper"></i></div>
+      <div>
+        <div class="kpi-value">{{ total_noticias }}</div>
+        <div class="kpi-label">Total de notícias</div>
+      </div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-icon green"><i class="fa-solid fa-layer-group"></i></div>
+      <div>
+        <div class="kpi-value">{{ clusters | length }}</div>
+        <div class="kpi-label">Clusters ativos</div>
+      </div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-icon amber"><i class="fa-solid fa-arrow-trend-up"></i></div>
+      <div>
+        <div class="kpi-value">{{ clusters | max(attribute='quantidade') | attr('quantidade') }}</div>
+        <div class="kpi-label">Maior cluster</div>
+      </div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-icon red"><i class="fa-solid fa-arrow-trend-down"></i></div>
+      <div>
+        <div class="kpi-value">{{ clusters | min(attribute='quantidade') | attr('quantidade') }}</div>
+        <div class="kpi-label">Menor cluster</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CLUSTER CARDS -->
+  <div id="clusters">
+    <div class="section-label">Distribuição por cluster</div>
+    <div class="clusters-grid">
+      {% for item in clusters %}
+      {% set idx = loop.index0 %}
+      {% set cores = ['cb-0','cb-1','cb-2','cb-3'] %}
+      {% set fills = ['pb-0','pb-1','pb-2','pb-3'] %}
+      {% set pct = (item.quantidade / total_noticias * 100) | round(1) %}
+      <div class="cluster-card">
+        <div class="cluster-card-header">
+          <span class="cluster-badge {{ cores[idx % 4] }}">Cluster {{ item.cluster }}</span>
+          <span class="cluster-name">{{ item.nome_cluster }}</span>
+        </div>
+        <div class="cluster-count">{{ item.quantidade }}</div>
+        <div class="cluster-count-label">notícias neste cluster</div>
+        <div class="progress-row">
+          <div class="progress-bar-bg">
+            <div class="progress-bar-fill {{ fills[idx % 4] }}" data-pct="{{ pct }}"></div>
+          </div>
+          <span class="progress-pct">{{ pct }}%</span>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+
+  <!-- GRÁFICO -->
+  <div class="chart-section" id="grafico">
+    <div class="section-label">Comparativo visual</div>
+    <div class="chart-box">
+      <h2>Distribuição por cluster</h2>
+      <div class="canvas-wrap">
+        <canvas id="graficoClusters"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <!-- FILTROS -->
+  <div class="filtros-section">
+    <div class="filtros-box">
+      <h2>Filtrar notícias</h2>
+      <p>Pesquise por termo ou selecione um cluster específico.</p>
+      <div class="filtros-linha">
+        <div class="input-wrap">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="text" id="buscaTexto" placeholder="Buscar no texto...">
+        </div>
+        <select id="filtroCluster">
+          <option value="todos">Todos os clusters</option>
+          {% for item in clusters %}
+          <option value="{{ item.cluster }}">Cluster {{ item.cluster }} — {{ item.nome_cluster }}</option>
+          {% endfor %}
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <!-- TABELA -->
+  <div class="tabela-section" id="noticias">
+    <div class="tabela-header">
+      <div>
+        <div class="section-label" style="margin-bottom:4px;">Notícias agrupadas</div>
+        <div id="contadorNoticias">Carregando...</div>
+      </div>
+    </div>
+
+    <div class="tabela-box">
+      <div class="tabela-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Cluster</th>
+              <th>Tema</th>
+              <th>Texto</th>
+            </tr>
+          </thead>
+          <tbody id="corpoTabela">
+            {% for item in noticias %}
+            {% set idx = item.cluster % 4 %}
+            {% set cb_classes = ['cb-0','cb-1','cb-2','cb-3'] %}
+            <tr data-cluster="{{ item.cluster }}" data-texto="{{ item.texto | lower }}">
+              <td>
+                <span class="cluster-badge {{ cb_classes[idx] }}">{{ item.cluster }}</span>
+              </td>
+              <td style="white-space: nowrap; color: #64748B; font-size: 12px;">
+                {{ item.nome_cluster }}
+              </td>
+              <td class="texto-cell">
+                <div class="texto-truncado">{{ item.texto }}</div>
+                {% if item.texto | length > 120 %}
+                <button class="btn-expand" onclick="toggleExpand(this)">ver mais</button>
+                {% endif %}
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      <div class="paginacao">
+        <button id="btnAnterior"><i class="fa-solid fa-chevron-left"></i> Anterior</button>
+        <span id="infoPagina">Página 1</span>
+        <button id="btnProxima">Próxima <i class="fa-solid fa-chevron-right"></i></button>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<!-- ===================== SCRIPTS ===================== -->
+<script>
+  /* === GRÁFICO === */
+  const labelsClusters = [
+    {% for item in clusters %}"{{ item.nome_cluster }}",{% endfor %}
+  ];
+  const valoresClusters = [
+    {% for item in clusters %}{{ item.quantidade }},{% endfor %}
+  ];
+
+  const CORES = ['#6366F1','#10B981','#F59E0B','#EF4444'];
+
+  const ctx = document.getElementById('graficoClusters');
+  new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: labelsClusters,
+      datasets: [{
+        data: valoresClusters,
+        backgroundColor: CORES,
+        borderRadius: 8,
+        borderSkipped: false,
+        barThickness: 48,
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: { display: false },
+        tooltip: {
+          backgroundColor: '#0F172A',
+          borderColor: '#334155',
+          borderWidth: 1,
+          titleColor: '#F1F5F9',
+          bodyColor: '#94A3B8',
+          padding: 12,
+          callbacks: {
+            title: (items) => labelsClusters[items[0].dataIndex],
+            label: (item) => ` ${item.raw} notícias`
+          }
+        }
+      },
+      scales: {
+        x: {
+          grid: { display: false },
+          ticks: {
+            color: '#64748B',
+            font: { family: 'Inter', size: 12 },
+            maxRotation: 0,
+            callback: function(val, i) {
+              const s = labelsClusters[i];
+              return s.length > 18 ? s.slice(0,18) + '…' : s;
+            }
+          },
+          border: { color: '#334155' }
+        },
+        y: {
+          beginAtZero: true,
+          grid: { color: '#1E293B', lineWidth: 1 },
+          ticks: {
+            color: '#64748B',
+            font: { family: 'Inter', size: 11 },
+            stepSize: 1
+          },
+          border: { dash: [4,4], color: '#334155' }
+        }
+      }
+    }
+  });
+
+  /* === EXPAND TEXTO === */
+  function toggleExpand(btn) {
+    const div = btn.previousElementSibling;
+    div.classList.toggle('expanded');
+    btn.textContent = div.classList.contains('expanded') ? 'ver menos' : 'ver mais';
+  }
+
+  /* === PAGINAÇÃO + FILTRO === */
+  const linhasOriginais = Array.from(document.querySelectorAll('#corpoTabela tr'));
+  const buscaInput      = document.getElementById('buscaTexto');
+  const filtroCluster   = document.getElementById('filtroCluster');
+  const contador        = document.getElementById('contadorNoticias');
+  const btnAnt          = document.getElementById('btnAnterior');
+  const btnProx         = document.getElementById('btnProxima');
+  const infoPag         = document.getElementById('infoPagina');
+
+  let paginaAtual = 1;
+  const POR_PAGINA = 8;
+  let linhasFiltradas = [...linhasOriginais];
+
+  function aplicarFiltros() {
+    const busca   = buscaInput.value.toLowerCase().trim();
+    const cluster = filtroCluster.value;
+
+    linhasFiltradas = linhasOriginais.filter(tr => {
+      const texto   = tr.getAttribute('data-texto') || '';
+      const cid     = tr.getAttribute('data-cluster');
+      const okTexto = !busca || texto.includes(busca);
+      const okCluster = cluster === 'todos' || cid === cluster;
+      return okTexto && okCluster;
+    });
+
+    paginaAtual = 1;
+    renderTabela();
+  }
+
+  function renderTabela() {
+    linhasOriginais.forEach(tr => tr.style.display = 'none');
+
+    const total    = linhasFiltradas.length;
+    const paginas  = Math.max(1, Math.ceil(total / POR_PAGINA));
+    if (paginaAtual > paginas) paginaAtual = paginas;
+
+    const ini = (paginaAtual - 1) * POR_PAGINA;
+    const fim = Math.min(ini + POR_PAGINA, total);
+
+    linhasFiltradas.slice(ini, fim).forEach(tr => tr.style.display = '');
+
+    contador.textContent = `Mostrando ${fim - ini} de ${total} notícias`;
+    infoPag.textContent  = `Página ${paginaAtual} de ${paginas}`;
+    btnAnt.disabled  = paginaAtual === 1;
+    btnProx.disabled = paginaAtual >= paginas;
+  }
+
+  buscaInput.addEventListener('input', aplicarFiltros);
+  filtroCluster.addEventListener('change', aplicarFiltros);
+  btnAnt.addEventListener('click', () => { if (paginaAtual > 1) { paginaAtual--; renderTabela(); } });
+  btnProx.addEventListener('click', () => {
+    const paginas = Math.ceil(linhasFiltradas.length / POR_PAGINA);
+    if (paginaAtual < paginas) { paginaAtual++; renderTabela(); }
+  });
+
+  renderTabela();
+
+  /* === MENU LATERAL === */
+  document.querySelectorAll('.nav-item').forEach(item => {
+    item.addEventListener('click', function(e) {
+      document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
+      this.classList.add('active');
+      const sid = this.getAttribute('data-section');
+      const target = document.getElementById(sid);
+      if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+      if (window.innerWidth <= 768) closeSidebar();
+    });
+  });
+
+  /* === MOBILE SIDEBAR === */
+  const sidebar  = document.getElementById('sidebar');
+  const overlay  = document.getElementById('overlay');
+  const burger   = document.getElementById('hamburger');
+
+  function openSidebar()  { sidebar.classList.add('open'); overlay.classList.add('open'); }
+  function closeSidebar() { sidebar.classList.remove('open'); overlay.classList.remove('open'); }
+
+  burger.addEventListener('click', openSidebar);
+  overlay.addEventListener('click', closeSidebar);
+
+  /* === INTERSECTION OBSERVER (fade-in + progress bars) === */
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+
+        /* Anima progress bars dentro do card que entrou */
+        entry.target.querySelectorAll('.progress-bar-fill').forEach(bar => {
+          const pct = bar.getAttribute('data-pct');
+          setTimeout(() => { bar.style.width = pct + '%'; }, 80);
+        });
+
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.kpi-card, .cluster-card').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>

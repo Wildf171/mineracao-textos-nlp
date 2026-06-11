@@ -1,0 +1,57 @@
+RESULTADOS DO CLUSTERING DE NOTÍCIAS
+======================================================================
+
+CLUSTER 0
+Nome sugerido: Política, Governo e Eleições
+--------------------------------------------------
+Palavras mais frequentes:
+mandelson (28), disse (16), starmer (16), governo (15), ministro (13), primeiro (12), direitos (11), reino (10), unido (10), piker (10)
+
+Exemplos de textos:
+1. reino unido proíbe comentaristas online hasan piker cenk uygur entrar país notícias direitos autorais todos direitos reservados direitos autorais todos direitos reservados hasan piker fala comício campanha abdul sayed candidato progressista nas primárias democratas senado eua michigan abril universidade michigan ann arbor michigan julia demaree nikhinson arquivo cenk uygur direita ana kasparian chegam estreia los angeles inconvenient sequel truth power arclight hollywood julho los angeles foto w...
+
+2. arquivos mandelson são más notícias keir starmer notícias direitos autorais todos direitos reservados direitos autorais todos direitos reservados primeiro ministro grã bretanha keir starmer observa durante visita acorn nursery brighton inglaterra terça feira maio gareth fuller pool peter mandelson embaixador reino unido nos estados unidos passa pelo ministério saúde londres quinta feira maio kirsty wigglesworth primeiro ministro grã bretanha keir starmer visita centro atividades infantis essex i...
+
+======================================================================
+
+CLUSTER 1
+Nome sugerido: Política, Governo e Eleições
+--------------------------------------------------
+Palavras mais frequentes:
+disse (36), israel (33), líbano (31), hezbollah (22), eua (20), dois (20), trump (19), direitos (18), sul (17), ataques (15)
+
+Exemplos de textos:
+1. saber resgate aviador americano irã notícias direitos autorais todos direitos reservados direitos autorais todos direitos reservados enquanto estados unidos afirmavam domingo resgataram militar desaparecido atrás linhas inimigas irão abateu caça televisão estatal iraniana transmitiu vídeo mostrando alegou serem partes aeronaves americanas faziam parte operação resgate militares país tinham abatido oficial inteligência regional informado missão disse militares eua explodiram dois aviões transport...
+
+2. trump diz israel hezbollah concordaram aliviar combates notícias direitos autorais todos direitos reservados direitos autorais todos direitos reservados ataques generalizados israel atingiram cidades sul líbano medida forças terrestres continuavam avançar profundamente líbano engarrafamentos foram vistos sul beirute segunda feira enquanto moradores tentavam fugir depois israel ordenou ataques dahiyeh onde hezbollah desfruta amplo apoio militares israelitas receberam ordens atacar subúrbios sul d...
+
+3. meteoro tão pesado quanto elefante sacode nova inglaterra notícias direitos autorais todos direitos reservados direitos autorais todos direitos reservados american meteor society disse estrondo ouvido residentes vários estados tarde sábado meteoro pés largura entrando atmosfera perto fronteira massachusetts new hampshire vídeos duplo boom foram postados nas redes sociais esta imagem tirada vídeo mostra visão câmera carro meteoro produziu dois estrondos altos cambridge massachusetts sábado maio s...
+
+======================================================================
+
+CLUSTER 2
+Nome sugerido: Política, Governo e Eleições
+--------------------------------------------------
+Palavras mais frequentes:
+disse (65), feira (43), direitos (36), segunda (31), fundo (30), trump (30), contra (25), republicanos (24), todos (21), durante (20)
+
+Exemplos de textos:
+1. novo capítulo notre dame incêndio descoberta arqueológica notícias direitos autorais todos direitos reservados direitos autorais todos direitos reservados arqueólogos estão escavando sob catedral notre dame explorar paris romana anos atrás escavação começou depois catedral reconstruída incêndio escavação revelou centenas objetos incluindo moeda século jarro medieval marcas decifradas vídeo filmado nicolas garriga trabalhadores arqueológicos usando capacetes cavam metros pés subsolo durante escav...
+
+2. centenas jovens protestam frente centro quarentena ebola quênia cidadãos eua notícias direitos autorais todos direitos reservados direitos autorais todos direitos reservados centenas jovens cidade central nanyuki quénia manifestaram segunda feira contra criação base aérea laikipia centro quarentena ébola cidadãos americanos expostos vírus manifestante segura placa durante manifestação contra centro quarentena ebola proposto estabelecido pelos estados unidos base aérea laikipia nanyuki quênia seg...
+
+3. júri carolina sul considera dono loja inocente assassinato assassinato adolescente negro notícias direitos autorais todos direitos reservados direitos autorais todos direitos reservados chikei rick chow dono loja conveniência acusado tiroteio fatal contra jovem negro anos aparece tribunal durante argumentos finais julgamento assassinato segunda feira junho columbia erik verduzco imagem cyrus carmack belton exibida tribunal durante argumentos finais julgamento assassinato contra atirador chikei r...
+
+======================================================================
+
+CLUSTER 3
+Nome sugerido: Guerra Rússia-Ucrânia e Energia
+--------------------------------------------------
+Palavras mais frequentes:
+hungria (14), ucrânia (12), petróleo (8), gás (7), russo (6), direitos (5), orbán (5), fornecimento (3), todos (3), reservados (3)
+
+Exemplos de textos:
+1. hungria cortará fornecimento gás natural ucrânia causa disputa petrolífera russa notícias direitos autorais todos direitos reservados direitos autorais todos direitos reservados primeiro ministro hungria viktor orban chega cimeira edifício conselho europeu bruxelas quinta feira março geert vanden wijngaert budapeste hungria hungria cortará gradualmente fornecimento gás ucrânia entregas petróleo russo sejam retomadas através oleoduto druzhba disse primeiro ministro viktor orbán quarta feira trâns...
+
+======================================================================
+

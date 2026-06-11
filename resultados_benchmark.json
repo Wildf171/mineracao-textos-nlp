@@ -1,0 +1,975 @@
+{
+  "meta": {
+    "corpus_path": "corpus_final_filtrado.txt",
+    "n_docs": 9,
+    "n_clusters_ab": 4,
+    "n_topicos_c": 4,
+    "timestamp": "2026-05-28T22:59:36"
+  },
+  "modelos": {
+    "A": {
+      "nome": "TF-IDF + K-Means",
+      "sigla": "A",
+      "tipo": "clustering",
+      "n_grupos": 4,
+      "silhouette_score": 0.015,
+      "davies_bouldin": 1.3635,
+      "coherence_score": null,
+      "t_preprocessamento": 0.1658,
+      "t_vetorizacao": 0.0046,
+      "t_modelagem": 0.0279,
+      "t_total": 0.1983,
+      "top10_por_grupo": {
+        "0": [
+          {
+            "palavra": "platn",
+            "frequencia": 30
+          },
+          {
+            "palavra": "bale",
+            "frequencia": 20
+          },
+          {
+            "palavra": "main",
+            "frequencia": 18
+          },
+          {
+            "palavra": "candidat",
+            "frequencia": 16
+          },
+          {
+            "palavra": "cinzent",
+            "frequencia": 14
+          },
+          {
+            "palavra": "sen",
+            "frequencia": 14
+          },
+          {
+            "palavra": "hungr",
+            "frequencia": 14
+          },
+          {
+            "palavra": "campanh",
+            "frequencia": 13
+          },
+          {
+            "palavra": "ucran",
+            "frequencia": 12
+          },
+          {
+            "palavra": "feir",
+            "frequencia": 11
+          }
+        ],
+        "1": [
+          {
+            "palavra": "ira",
+            "frequencia": 24
+          },
+          {
+            "palavra": "eua",
+            "frequencia": 22
+          },
+          {
+            "palavra": "cia",
+            "frequencia": 20
+          },
+          {
+            "palavra": "factbook",
+            "frequencia": 20
+          },
+          {
+            "palavra": "americ",
+            "frequencia": 17
+          },
+          {
+            "palavra": "resgat",
+            "frequencia": 16
+          },
+          {
+            "palavra": "milit",
+            "frequencia": 16
+          },
+          {
+            "palavra": "trump",
+            "frequencia": 16
+          },
+          {
+            "palavra": "doi",
+            "frequencia": 15
+          },
+          {
+            "palavra": "inteligenc",
+            "frequencia": 13
+          }
+        ],
+        "2": [
+          {
+            "palavra": "parqu",
+            "frequencia": 5
+          },
+          {
+            "palavra": "cas",
+            "frequencia": 5
+          },
+          {
+            "palavra": "branc",
+            "frequencia": 5
+          },
+          {
+            "palavra": "relat",
+            "frequencia": 3
+          },
+          {
+            "palavra": "washington",
+            "frequencia": 3
+          },
+          {
+            "palavra": "serv",
+            "frequencia": 3
+          },
+          {
+            "palavra": "secret",
+            "frequencia": 3
+          },
+          {
+            "palavra": "investig",
+            "frequencia": 2
+          },
+          {
+            "palavra": "pert",
+            "frequencia": 2
+          },
+          {
+            "palavra": "lafayett",
+            "frequencia": 2
+          }
+        ],
+        "3": [
+          {
+            "palavra": "caminha",
+            "frequencia": 10
+          },
+          {
+            "palavra": "gasolin",
+            "frequencia": 7
+          },
+          {
+            "palavra": "tanqu",
+            "frequencia": 4
+          },
+          {
+            "palavra": "tex",
+            "frequencia": 4
+          },
+          {
+            "palavra": "incendi",
+            "frequencia": 4
+          },
+          {
+            "palavra": "motor",
+            "frequencia": 4
+          },
+          {
+            "palavra": "derrub",
+            "frequencia": 3
+          },
+          {
+            "palavra": "linh",
+            "frequencia": 3
+          },
+          {
+            "palavra": "energ",
+            "frequencia": 3
+          },
+          {
+            "palavra": "deix",
+            "frequencia": 3
+          }
+        ]
+      },
+      "distribuicao": {
+        "0": {
+          "n_docs": 3,
+          "percentual": 33.3
+        },
+        "1": {
+          "n_docs": 4,
+          "percentual": 44.4
+        },
+        "2": {
+          "n_docs": 1,
+          "percentual": 11.1
+        },
+        "3": {
+          "n_docs": 1,
+          "percentual": 11.1
+        }
+      }
+    },
+    "B": {
+      "nome": "Word2Vec + K-Means",
+      "sigla": "B",
+      "tipo": "clustering",
+      "n_grupos": 4,
+      "silhouette_score": 0.1342,
+      "davies_bouldin": 0.5536,
+      "coherence_score": null,
+      "t_preprocessamento": 0.0207,
+      "t_vetorizacao": 0.0694,
+      "t_modelagem": 0.0068,
+      "t_total": 0.0969,
+      "top10_por_grupo": {
+        "0": [
+          {
+            "palavra": "platner",
+            "frequencia": 30
+          },
+          {
+            "palavra": "eua",
+            "frequencia": 24
+          },
+          {
+            "palavra": "cia",
+            "frequencia": 20
+          },
+          {
+            "palavra": "factbook",
+            "frequencia": 19
+          },
+          {
+            "palavra": "trump",
+            "frequencia": 17
+          },
+          {
+            "palavra": "maine",
+            "frequencia": 17
+          },
+          {
+            "palavra": "dois",
+            "frequencia": 16
+          },
+          {
+            "palavra": "feira",
+            "frequencia": 16
+          },
+          {
+            "palavra": "ira",
+            "frequencia": 14
+          },
+          {
+            "palavra": "candidato",
+            "frequencia": 14
+          }
+        ],
+        "1": [
+          {
+            "palavra": "decisao",
+            "frequencia": 7
+          },
+          {
+            "palavra": "tribunal",
+            "frequencia": 6
+          },
+          {
+            "palavra": "contra",
+            "frequencia": 5
+          },
+          {
+            "palavra": "sentenca",
+            "frequencia": 4
+          },
+          {
+            "palavra": "eua",
+            "frequencia": 4
+          },
+          {
+            "palavra": "ataques",
+            "frequencia": 4
+          },
+          {
+            "palavra": "vitimas",
+            "frequencia": 4
+          },
+          {
+            "palavra": "autoridade",
+            "frequencia": 3
+          },
+          {
+            "palavra": "palestina",
+            "frequencia": 3
+          },
+          {
+            "palavra": "tribunais",
+            "frequencia": 3
+          }
+        ],
+        "2": [
+          {
+            "palavra": "caminhao",
+            "frequencia": 10
+          },
+          {
+            "palavra": "gasolina",
+            "frequencia": 7
+          },
+          {
+            "palavra": "tanque",
+            "frequencia": 4
+          },
+          {
+            "palavra": "texas",
+            "frequencia": 4
+          },
+          {
+            "palavra": "incendio",
+            "frequencia": 4
+          },
+          {
+            "palavra": "motorista",
+            "frequencia": 4
+          },
+          {
+            "palavra": "linhas",
+            "frequencia": 3
+          },
+          {
+            "palavra": "energia",
+            "frequencia": 3
+          },
+          {
+            "palavra": "fort",
+            "frequencia": 3
+          },
+          {
+            "palavra": "worth",
+            "frequencia": 3
+          }
+        ],
+        "3": [
+          {
+            "palavra": "casa",
+            "frequencia": 5
+          },
+          {
+            "palavra": "branca",
+            "frequencia": 5
+          },
+          {
+            "palavra": "parque",
+            "frequencia": 4
+          },
+          {
+            "palavra": "washington",
+            "frequencia": 3
+          },
+          {
+            "palavra": "servico",
+            "frequencia": 3
+          },
+          {
+            "palavra": "secreto",
+            "frequencia": 3
+          },
+          {
+            "palavra": "relatos",
+            "frequencia": 2
+          },
+          {
+            "palavra": "perto",
+            "frequencia": 2
+          },
+          {
+            "palavra": "lafayette",
+            "frequencia": 2
+          },
+          {
+            "palavra": "eua",
+            "frequencia": 2
+          }
+        ]
+      },
+      "distribuicao": {
+        "0": {
+          "n_docs": 6,
+          "percentual": 66.7
+        },
+        "1": {
+          "n_docs": 1,
+          "percentual": 11.1
+        },
+        "2": {
+          "n_docs": 1,
+          "percentual": 11.1
+        },
+        "3": {
+          "n_docs": 1,
+          "percentual": 11.1
+        }
+      },
+      "similares_w2v": {
+        "trump": [
+          {
+            "palavra": "pilotos",
+            "similaridade": 0.3269
+          },
+          {
+            "palavra": "funcionamento",
+            "similaridade": 0.3194
+          },
+          {
+            "palavra": "recebeu",
+            "similaridade": 0.3064
+          },
+          {
+            "palavra": "estado",
+            "similaridade": 0.3007
+          },
+          {
+            "palavra": "leva",
+            "similaridade": 0.2993
+          }
+        ],
+        "guerra": [
+          {
+            "palavra": "mills",
+            "similaridade": 0.3628
+          },
+          {
+            "palavra": "fundamental",
+            "similaridade": 0.3324
+          },
+          {
+            "palavra": "assessores",
+            "similaridade": 0.3309
+          },
+          {
+            "palavra": "recebera",
+            "similaridade": 0.3213
+          },
+          {
+            "palavra": "platner",
+            "similaridade": 0.317
+          }
+        ],
+        "israel": [
+          {
+            "palavra": "grandes",
+            "similaridade": 0.3142
+          },
+          {
+            "palavra": "aproximam",
+            "similaridade": 0.2952
+          },
+          {
+            "palavra": "critico",
+            "similaridade": 0.2886
+          },
+          {
+            "palavra": "televisao",
+            "similaridade": 0.2869
+          },
+          {
+            "palavra": "habitacao",
+            "similaridade": 0.2635
+          }
+        ],
+        "militar": [
+          {
+            "palavra": "pascoa",
+            "similaridade": 0.3879
+          },
+          {
+            "palavra": "decisao",
+            "similaridade": 0.3474
+          },
+          {
+            "palavra": "valero",
+            "similaridade": 0.3306
+          },
+          {
+            "palavra": "nova",
+            "similaridade": 0.3251
+          },
+          {
+            "palavra": "chantagem",
+            "similaridade": 0.3152
+          }
+        ],
+        "russia": [
+          {
+            "palavra": "condicao",
+            "similaridade": 0.3101
+          },
+          {
+            "palavra": "centrou",
+            "similaridade": 0.3006
+          },
+          {
+            "palavra": "planear",
+            "similaridade": 0.2855
+          },
+          {
+            "palavra": "tomou",
+            "similaridade": 0.2784
+          },
+          {
+            "palavra": "pais",
+            "similaridade": 0.2751
+          }
+        ]
+      }
+    },
+    "C": {
+      "nome": "LDA",
+      "sigla": "C",
+      "tipo": "topicos",
+      "n_grupos": 4,
+      "silhouette_score": 0.7756,
+      "davies_bouldin": 0.0025,
+      "coherence_score": 0.6263,
+      "t_preprocessamento": 0.0207,
+      "t_vetorizacao": 0.0856,
+      "t_modelagem": 0.3425,
+      "t_total": 0.4489,
+      "top10_por_grupo": {
+        "0": [
+          {
+            "palavra": "baleia",
+            "probabilidade": 0.0127
+          },
+          {
+            "palavra": "baleias",
+            "probabilidade": 0.0127
+          },
+          {
+            "palavra": "rio",
+            "probabilidade": 0.0115
+          },
+          {
+            "palavra": "cinzentas",
+            "probabilidade": 0.0115
+          },
+          {
+            "palavra": "willapa",
+            "probabilidade": 0.0102
+          },
+          {
+            "palavra": "cascadia",
+            "probabilidade": 0.0077
+          },
+          {
+            "palavra": "collective",
+            "probabilidade": 0.0077
+          },
+          {
+            "palavra": "research",
+            "probabilidade": 0.0077
+          },
+          {
+            "palavra": "feira",
+            "probabilidade": 0.0065
+          },
+          {
+            "palavra": "cinzenta",
+            "probabilidade": 0.0065
+          }
+        ],
+        "1": [
+          {
+            "palavra": "cia",
+            "probabilidade": 0.0079
+          },
+          {
+            "palavra": "eua",
+            "probabilidade": 0.0079
+          },
+          {
+            "palavra": "factbook",
+            "probabilidade": 0.0075
+          },
+          {
+            "palavra": "trump",
+            "probabilidade": 0.0067
+          },
+          {
+            "palavra": "dois",
+            "probabilidade": 0.0063
+          },
+          {
+            "palavra": "ira",
+            "probabilidade": 0.0056
+          },
+          {
+            "palavra": "hungria",
+            "probabilidade": 0.0056
+          },
+          {
+            "palavra": "inteligencia",
+            "probabilidade": 0.0052
+          },
+          {
+            "palavra": "ucrania",
+            "probabilidade": 0.0048
+          },
+          {
+            "palavra": "militar",
+            "probabilidade": 0.0044
+          }
+        ],
+        "2": [
+          {
+            "palavra": "decisao",
+            "probabilidade": 0.0111
+          },
+          {
+            "palavra": "tribunal",
+            "probabilidade": 0.0095
+          },
+          {
+            "palavra": "contra",
+            "probabilidade": 0.008
+          },
+          {
+            "palavra": "ataques",
+            "probabilidade": 0.0065
+          },
+          {
+            "palavra": "eua",
+            "probabilidade": 0.0065
+          },
+          {
+            "palavra": "sentenca",
+            "probabilidade": 0.0065
+          },
+          {
+            "palavra": "vitimas",
+            "probabilidade": 0.0065
+          },
+          {
+            "palavra": "autoridade",
+            "probabilidade": 0.005
+          },
+          {
+            "palavra": "tribunais",
+            "probabilidade": 0.005
+          },
+          {
+            "palavra": "palestina",
+            "probabilidade": 0.005
+          }
+        ],
+        "3": [
+          {
+            "palavra": "platner",
+            "probabilidade": 0.0213
+          },
+          {
+            "palavra": "maine",
+            "probabilidade": 0.0121
+          },
+          {
+            "palavra": "candidato",
+            "probabilidade": 0.01
+          },
+          {
+            "palavra": "campanha",
+            "probabilidade": 0.0079
+          },
+          {
+            "palavra": "mills",
+            "probabilidade": 0.0079
+          },
+          {
+            "palavra": "senado",
+            "probabilidade": 0.0079
+          },
+          {
+            "palavra": "graham",
+            "probabilidade": 0.0079
+          },
+          {
+            "palavra": "caminhao",
+            "probabilidade": 0.0072
+          },
+          {
+            "palavra": "noite",
+            "probabilidade": 0.0051
+          },
+          {
+            "palavra": "gasolina",
+            "probabilidade": 0.0051
+          }
+        ]
+      },
+      "distribuicao": {
+        "0": {
+          "n_docs": 1,
+          "percentual": 11.1
+        },
+        "1": {
+          "n_docs": 5,
+          "percentual": 55.6
+        },
+        "2": {
+          "n_docs": 1,
+          "percentual": 11.1
+        },
+        "3": {
+          "n_docs": 2,
+          "percentual": 22.2
+        }
+      },
+      "nomes_topicos": {
+        "0": "Meio Ambiente e Fauna",
+        "1": "Inteligência e Informação",
+        "2": "Israel, Hamas e Direito Internacional",
+        "3": "Tema Geral"
+      },
+      "lda_detalhes": {
+        "topicos": {
+          "0": [
+            {
+              "palavra": "baleia",
+              "probabilidade": 0.0127
+            },
+            {
+              "palavra": "baleias",
+              "probabilidade": 0.0127
+            },
+            {
+              "palavra": "rio",
+              "probabilidade": 0.0115
+            },
+            {
+              "palavra": "cinzentas",
+              "probabilidade": 0.0115
+            },
+            {
+              "palavra": "willapa",
+              "probabilidade": 0.0102
+            },
+            {
+              "palavra": "cascadia",
+              "probabilidade": 0.0077
+            },
+            {
+              "palavra": "collective",
+              "probabilidade": 0.0077
+            },
+            {
+              "palavra": "research",
+              "probabilidade": 0.0077
+            },
+            {
+              "palavra": "feira",
+              "probabilidade": 0.0065
+            },
+            {
+              "palavra": "cinzenta",
+              "probabilidade": 0.0065
+            }
+          ],
+          "1": [
+            {
+              "palavra": "cia",
+              "probabilidade": 0.0079
+            },
+            {
+              "palavra": "eua",
+              "probabilidade": 0.0079
+            },
+            {
+              "palavra": "factbook",
+              "probabilidade": 0.0075
+            },
+            {
+              "palavra": "trump",
+              "probabilidade": 0.0067
+            },
+            {
+              "palavra": "dois",
+              "probabilidade": 0.0063
+            },
+            {
+              "palavra": "ira",
+              "probabilidade": 0.0056
+            },
+            {
+              "palavra": "hungria",
+              "probabilidade": 0.0056
+            },
+            {
+              "palavra": "inteligencia",
+              "probabilidade": 0.0052
+            },
+            {
+              "palavra": "ucrania",
+              "probabilidade": 0.0048
+            },
+            {
+              "palavra": "militar",
+              "probabilidade": 0.0044
+            }
+          ],
+          "2": [
+            {
+              "palavra": "decisao",
+              "probabilidade": 0.0111
+            },
+            {
+              "palavra": "tribunal",
+              "probabilidade": 0.0095
+            },
+            {
+              "palavra": "contra",
+              "probabilidade": 0.008
+            },
+            {
+              "palavra": "ataques",
+              "probabilidade": 0.0065
+            },
+            {
+              "palavra": "eua",
+              "probabilidade": 0.0065
+            },
+            {
+              "palavra": "sentenca",
+              "probabilidade": 0.0065
+            },
+            {
+              "palavra": "vitimas",
+              "probabilidade": 0.0065
+            },
+            {
+              "palavra": "autoridade",
+              "probabilidade": 0.005
+            },
+            {
+              "palavra": "tribunais",
+              "probabilidade": 0.005
+            },
+            {
+              "palavra": "palestina",
+              "probabilidade": 0.005
+            }
+          ],
+          "3": [
+            {
+              "palavra": "platner",
+              "probabilidade": 0.0213
+            },
+            {
+              "palavra": "maine",
+              "probabilidade": 0.0121
+            },
+            {
+              "palavra": "candidato",
+              "probabilidade": 0.01
+            },
+            {
+              "palavra": "campanha",
+              "probabilidade": 0.0079
+            },
+            {
+              "palavra": "mills",
+              "probabilidade": 0.0079
+            },
+            {
+              "palavra": "senado",
+              "probabilidade": 0.0079
+            },
+            {
+              "palavra": "graham",
+              "probabilidade": 0.0079
+            },
+            {
+              "palavra": "caminhao",
+              "probabilidade": 0.0072
+            },
+            {
+              "palavra": "noite",
+              "probabilidade": 0.0051
+            },
+            {
+              "palavra": "gasolina",
+              "probabilidade": 0.0051
+            }
+          ]
+        },
+        "nomes_topicos": {
+          "0": "Meio Ambiente e Fauna",
+          "1": "Inteligência e Informação",
+          "2": "Israel, Hamas e Direito Internacional",
+          "3": "Tema Geral"
+        },
+        "topicos_por_doc": [
+          1,
+          1,
+          2,
+          0,
+          3,
+          1,
+          1,
+          3,
+          1
+        ],
+        "probs_por_doc": [
+          0.9989,
+          0.9988,
+          0.9958,
+          0.9977,
+          0.9949,
+          0.9978,
+          0.9919,
+          0.9991,
+          0.9975
+        ],
+        "coherence_score": 0.6263,
+        "tempo_execucao": 0.4226,
+        "n_docs_validos": 9
+      }
+    }
+  },
+  "labels": {
+    "A": [
+      1,
+      1,
+      1,
+      0,
+      3,
+      1,
+      2,
+      0,
+      0
+    ],
+    "B": [
+      0,
+      0,
+      1,
+      0,
+      2,
+      0,
+      3,
+      0,
+      0
+    ],
+    "C": [
+      1,
+      1,
+      2,
+      0,
+      3,
+      1,
+      1,
+      3,
+      1
+    ]
+  },
+  "analise_resumo": {
+    "melhor_silhouette": "LDA",
+    "melhor_davies_bouldin": "LDA",
+    "mais_rapido": "Word2Vec + K-Means"
+  }
+}

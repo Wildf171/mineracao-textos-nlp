@@ -1,0 +1,96 @@
+======================================================================
+ANÁLISE AUTOMÁTICA DO BENCHMARK — MINERAÇÃO DE TEXTOS
+======================================================================
+
+Corpus analisado  : 9 documentos
+Modelos avaliados : 3 (A = TF-IDF+KMeans, B = W2V+KMeans, C = LDA)
+
+──────────────────────────────────────────────────────────────────────
+1. MELHOR QUALIDADE DE AGRUPAMENTO (Silhouette Score)
+──────────────────────────────────────────────────────────────────────
+
+  Vencedor: LDA (Silhouette = 0.7756)
+
+  O Silhouette Score mede o quão bem cada documento se encaixa no seu
+  próprio cluster em comparação aos demais. Varia de -1 (pior) a +1 (melhor).
+  Valores próximos de 0 indicam sobreposição — esperado em corpus pequenos.
+
+  A: TF-IDF + K-Means       Silhouette = 0.0150
+  B: Word2Vec + K-Means     Silhouette = 0.1342
+  C: LDA                    Silhouette = 0.7756
+
+──────────────────────────────────────────────────────────────────────
+2. MELHOR COMPACTAÇÃO (Davies-Bouldin Index)
+──────────────────────────────────────────────────────────────────────
+
+  Vencedor: LDA (DB = 0.0025)
+
+  O Davies-Bouldin Index mede a razão entre dispersão interna e separação
+  entre clusters. Quanto menor, mais compactos e separados os grupos.
+
+  A: TF-IDF + K-Means       DB = 1.3635
+  B: Word2Vec + K-Means     DB = 0.5536
+  C: LDA                    DB = 0.0025
+
+──────────────────────────────────────────────────────────────────────
+3. COERÊNCIA SEMÂNTICA DOS TÓPICOS — LDA (c_v)
+──────────────────────────────────────────────────────────────────────
+
+  Score: 0.6263 — excelente (> 0.6)
+
+  A coerência c_v mede a co-ocorrência semântica das palavras mais
+  prováveis de cada tópico em janelas de contexto do corpus.
+  É exclusiva do LDA e não comparável com Silhouette/DB.
+
+──────────────────────────────────────────────────────────────────────
+4. DESEMPENHO COMPUTACIONAL
+──────────────────────────────────────────────────────────────────────
+
+  Mais rápido : Word2Vec + K-Means (0.097s)
+  Mais lento  : LDA (0.449s)
+
+  A: TF-IDF + K-Means       pré=0.166s  vec=0.005s  mod=0.028s  total=0.198s
+  B: Word2Vec + K-Means     pré=0.021s  vec=0.069s  mod=0.007s  total=0.097s
+  C: LDA                    pré=0.021s  vec=0.086s  mod=0.343s  total=0.449s
+
+──────────────────────────────────────────────────────────────────────
+5. COMPARAÇÃO QUALITATIVA: TF-IDF vs Word2Vec
+──────────────────────────────────────────────────────────────────────
+
+  TF-IDF (Modelo A):
+  • Representa cada documento como um vetor ESPARSO de pesos de termos.
+  • O peso TF-IDF penaliza palavras muito comuns (baixo IDF) e valoriza
+    termos raros e específicos de cada documento (alto IDF).
+  • Não captura relação semântica: 'guerra' e 'conflito' são palavras
+    completamente distintas para o TF-IDF, mesmo sendo sinônimos.
+  • Vantagem: determinístico, extremamente rápido, interpretável.
+  • Limitação: ignora ordem, contexto e polissemia das palavras.
+
+  Word2Vec (Modelo B):
+  • Representa cada palavra como um vetor DENSO em espaço semântico.
+  • Palavras que aparecem em contextos similares ficam próximas no espaço.
+  • Documentos são representados como a MÉDIA dos vetores de suas palavras.
+  • Captura analogias: 'presidente' - 'EUA' + 'Rússia' ≈ 'Putin'.
+  • Vantagem: semântica rica, captura sinonímia e relações contextuais.
+  • Limitação: requer corpus grande para vetores de qualidade; a média de
+    vetores pode perder informações posicionais do documento.
+
+Word2Vec superou TF-IDF em +0.1192 no Silhouette Score.
+
+──────────────────────────────────────────────────────────────────────
+6. QUANDO USAR CADA ABORDAGEM
+──────────────────────────────────────────────────────────────────────
+
+  TF-IDF + K-Means   → Corpus com vocabulário técnico estável; quando
+                        interpretabilidade dos termos é prioridade.
+
+  Word2Vec + K-Means → Corpus grande com linguagem variada; quando
+                        capturar sinônimos e contexto é importante.
+
+  LDA                → Quando documentos podem tratar de MÚLTIPLOS temas
+                        simultaneamente; análise exploratória de corpus;
+                        descoberta de temas latentes sem rótulos prévios.
+
+======================================================================
+FIM DA ANÁLISE
+======================================================================
